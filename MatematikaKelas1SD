@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Belajar Matematika Kelas 1 SD</title>
+
+    <!-- Memuat Tailwind CSS untuk tata letak responsif dan utilitas modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Memuat Google Fonts: Nunito (judul ramah anak) dan Poppins (teks bersih) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Memuat Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        display: ['Nunito', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 7s ease-in-out infinite',
+                        'float-delayed': 'float 7s ease-in-out 3.5s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-10px) rotate(4deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Latar belakang pastel cerah lembut seperti tema versi pertama */
+        body {
+            background: linear-gradient(155deg, #F0F9FF 0%, #FEFCE8 52%, #FFF1F2 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased selection:bg-amber-200 selection:text-amber-900 relative overflow-x-hidden">
+
+    <!-- Dekorasi Simbol Matematika Mengambang Halus di Latar Belakang -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-30 select-none" aria-hidden="true">
+        <span class="absolute top-12 left-[6%] font-display font-black text-4xl text-sky-400 animate-float">+</span>
+        <span class="absolute top-28 right-[8%] font-display font-black text-4xl text-amber-400 animate-float-delayed">−</span>
+        <span class="absolute top-1/2 left-[4%] font-display font-black text-3xl text-emerald-400 animate-float-delayed">1</span>
+        <span class="absolute top-[42%] right-[5%] font-display font-black text-3xl text-indigo-400 animate-float">2</span>
+        <span class="absolute bottom-28 left-[9%] font-display font-black text-4xl text-rose-400 animate-float">=</span>
+        <span class="absolute bottom-20 right-[8%] font-display font-black text-3xl text-violet-400 animate-float-delayed">3</span>
+    </div>
+
+    <!-- Kontainer Utama Satu Kolom Minimalis (max-width: 640px) -->
+    <div class="relative z-10 w-full max-w-[640px] mx-auto px-4 sm:px-6 py-10 sm:py-14">
+
+        <!-- Header Terpusat yang Bersih & Ceria -->
+        <header class="text-center mb-8 sm:mb-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-sky-200 shadow-xs text-sky-700 font-display font-extrabold text-xs sm:text-sm mb-3.5">
+                <span>🎒</span>
+                <span>Matematika • Kelas 1 SD</span>
+            </div>
+
+            <h1 class="font-display font-black text-3xl sm:text-4xl text-slate-900 tracking-tight leading-tight">
+                Portal Belajar Matematika
+            </h1>
+
+            <p class="mt-2 text-slate-600 text-sm sm:text-base font-normal">
+                Kumpulan Media Belajar Interaktif Kelas 1 SD
+            </p>
+        </header>
+
+        <!-- Daftar Kartu Materi Sejajar ke Bawah -->
+        <main>
+            <div id="linksList" class="flex flex-col gap-3.5">
+                <!-- Item kartu akan dirender otomatis melalui JavaScript -->
+            </div>
+        </main>
+
+        <!-- Footer Minimalis -->
+        <footer class="mt-10 pt-6 border-t border-slate-200/70 text-center">
+            <p class="text-xs text-slate-500">
+                Portal Belajar Matematika Kelas 1 SD • Pilih materi untuk mulai belajar
+            </p>
+        </footer>
+    </div>
+
+    <!-- Notifikasi Toast saat Link Disalin -->
+    <div
+        id="toastNotification"
+        role="status"
+        aria-live="polite"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-lg opacity-0 pointer-events-none translate-y-3 transition-all duration-300"
+    >
+        <span class="flex items-center justify-center w-5 h-5 rounded-full bg-emerald-500 text-white shrink-0">
+            <i data-lucide="check" class="w-3 h-3 stroke-[3]"></i>
+        </span>
+        <span>Link berhasil disalin!</span>
+    </div>
+
+    <script>
+        // Data 6 Bahan Ajar Digital dengan tema warna pastel-cerah khas versi pertama
+        const materials = [
+            {
+                id: 1,
+                title: "Membandingkan Jumlah Bilangan",
+                author: "Zakiya Sahira",
+                nim: "24129301",
+                url: "https://sites.google.com/view/membandingkanjumlahbenda/full-page-embed",
+                emoji: "⚖️",
+                accent: {
+                    border: "border-sky-200/90 hover:border-sky-400 border-l-4 border-l-sky-500",
+                    badge: "bg-sky-500 text-white shadow-sky-200",
+                    emojiBg: "bg-sky-50",
+                    openBtn: "bg-sky-500 hover:bg-sky-600 text-white",
+                    copyBtn: "bg-sky-50 hover:bg-sky-100 text-sky-700 border-sky-200"
+                }
+            },
+            {
+                id: 2,
+                title: "Bingkai Sepuluh",
+                author: "Zahwa Sufwinanda",
+                nim: "24129300",
+                url: "https://golden-tanuki-f4ae2a.netlify.app",
+                emoji: "🔟",
+                accent: {
+                    border: "border-amber-200/90 hover:border-amber-400 border-l-4 border-l-amber-500",
+                    badge: "bg-amber-500 text-white shadow-amber-200",
+                    emojiBg: "bg-amber-50",
+                    openBtn: "bg-amber-500 hover:bg-amber-600 text-white",
+                    copyBtn: "bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-200"
+                }
+            },
+            {
+                id: 3,
+                title: "Mengelompokkan Benda",
+                author: "Salma Murodah Putri Sasa",
+                nim: "24129180",
+                url: "https://salmamurodahputrisasa12-tech.github.io/Matematika-Kelas-1-SD/Bahan%20Ajar%20Mengelompokkan%20Benda.html",
+                emoji: "🧺",
+                accent: {
+                    border: "border-emerald-200/90 hover:border-emerald-400 border-l-4 border-l-emerald-500",
+                    badge: "bg-emerald-500 text-white shadow-emerald-200",
+                    emojiBg: "bg-emerald-50",
+                    openBtn: "bg-emerald-500 hover:bg-emerald-600 text-white",
+                    copyBtn: "bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200"
+                }
+            },
+            {
+                id: 4,
+                title: "Ayo Membilang sampai dengan 20",
+                author: "Intan Mouchi Pertisa",
+                nim: "24129376",
+                url: "https://interactive-website-1a5e8c.netlify.app/",
+                emoji: "🔢",
+                accent: {
+                    border: "border-indigo-200/90 hover:border-indigo-400 border-l-4 border-l-indigo-500",
+                    badge: "bg-indigo-500 text-white shadow-indigo-200",
+                    emojiBg: "bg-indigo-50",
+                    openBtn: "bg-indigo-500 hover:bg-indigo-600 text-white",
+                    copyBtn: "bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border-indigo-200"
+                }
+            },
+            {
+                id: 5,
+                title: "Petualangan Seru Belajar Pengurangan",
+                author: "Afifah Intan Lestari",
+                nim: "24129122",
+                url: "https://intanafifah23-code.github.io/BahanAjar/Petualangan%20Seru%20Belajar%20Pengurangan.html",
+                emoji: "➖",
+                accent: {
+                    border: "border-rose-200/90 hover:border-rose-400 border-l-4 border-l-rose-500",
+                    badge: "bg-rose-500 text-white shadow-rose-200",
+                    emojiBg: "bg-rose-50",
+                    openBtn: "bg-rose-500 hover:bg-rose-600 text-white",
+                    copyBtn: "bg-rose-50 hover:bg-rose-100 text-rose-800 border-rose-200"
+                }
+            },
+            {
+                id: 6,
+                title: "Pasangan Bilangan",
+                author: "Latifah Utami",
+                nim: "24129249",
+                url: "https://manatee-gvd9ds.my.canva.site/website-bahan-ajar-pasangan-bilangan",
+                emoji: "🧩",
+                accent: {
+                    border: "border-violet-200/90 hover:border-violet-400 border-l-4 border-l-violet-500",
+                    badge: "bg-violet-500 text-white shadow-violet-200",
+                    emojiBg: "bg-violet-50",
+                    openBtn: "bg-violet-500 hover:bg-violet-600 text-white",
+                    copyBtn: "bg-violet-50 hover:bg-violet-100 text-violet-800 border-violet-200"
+                }
+            }
+        ];
+
+        const linksList = document.getElementById('linksList');
+        const toastNotification = document.getElementById('toastNotification');
+        let toastTimer;
+
+        // Menampilkan notifikasi toast saat link disalin
+        function showToast() {
+            toastNotification.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+            toastNotification.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastNotification.classList.remove('opacity-100', 'translate-y-0');
+                toastNotification.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+            }, 2200);
+        }
+
+        // Fungsi menyalin URL ke clipboard (mendukung iFrame & browser standar)
+        function copyLink(url, buttonEl) {
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = url;
+                tempInput.style.position = 'fixed';
+                tempInput.style.left = '-9999px';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                showToast();
+
+                // Ubah tampilan tombol menjadi "Tersalin ✓" sementara
+                const originalHTML = buttonEl.innerHTML;
+                buttonEl.innerHTML = `<span>Tersalin ✓</span>`;
+                buttonEl.classList.add('ring-2', 'ring-emerald-400', 'bg-emerald-50', 'text-emerald-700', 'border-emerald-300');
+
+                setTimeout(() => {
+                    buttonEl.innerHTML = originalHTML;
+                    buttonEl.classList.remove('ring-2', 'ring-emerald-400', 'bg-emerald-50', 'text-emerald-700', 'border-emerald-300');
+                    if (window.lucide) lucide.createIcons();
+                }, 1800);
+            } catch (error) {
+                console.error('Gagal menyalin tautan:', error);
+            }
+        }
+
+        // Merender 6 kartu sejajar ke bawah
+        function renderList() {
+            linksList.innerHTML = '';
+
+            materials.forEach((item) => {
+                const row = document.createElement('div');
+                row.className = `group bg-white/95 backdrop-blur-xs rounded-2xl border ${item.accent.border} p-3.5 sm:p-4 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5`;
+
+                row.innerHTML = `
+                    <!-- Area Klik Utama (Nomor + Emoji + Judul + Penulis & NIM) -->
+                    <a 
+                        href="${item.url}" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="flex items-center gap-3.5 min-w-0 flex-1 text-left focus:outline-none"
+                    >
+                        <!-- Kiri: Lencana Nomor + Ikon Emoji -->
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="w-7 h-7 rounded-lg ${item.accent.badge} font-display font-extrabold text-xs sm:text-sm flex items-center justify-center shadow-xs">
+                                ${item.id}
+                            </span>
+                            <span class="w-10 h-10 rounded-xl ${item.accent.emojiBg} flex items-center justify-center text-xl sm:text-2xl group-hover:scale-105 transition-transform select-none" aria-hidden="true">
+                                ${item.emoji}
+                            </span>
+                        </div>
+
+                        <!-- Tengah: Judul Materi & Identitas Mahasiswa -->
+                        <div class="min-w-0 flex-1">
+                            <h2 class="font-display font-extrabold text-sm sm:text-base text-slate-800 group-hover:text-slate-950 leading-snug line-clamp-2">
+                                ${item.title}
+                            </h2>
+                            <p class="mt-0.5 text-xs text-slate-500 truncate">
+                                ${item.author} <span class="text-slate-400">•</span> NIM. ${item.nim}
+                            </p>
+                        </div>
+                    </a>
+
+                    <!-- Kanan: Dua Tombol Aksi Ringkas (Buka & Salin) -->
+                    <div class="flex items-center justify-end gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+                        <a 
+                            href="${item.url}" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl ${item.accent.openBtn} font-display font-bold text-xs shadow-2xs transition-all active:scale-95"
+                        >
+                            <span>Buka</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+
+                        <button 
+                            type="button"
+                            data-url="${item.url}"
+                            class="copy-btn inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border ${item.accent.copyBtn} font-semibold text-xs transition-all active:scale-95"
+                            title="Salin link materi"
+                        >
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Salin</span>
+                        </button>
+                    </div>
+                `;
+
+                linksList.appendChild(row);
+            });
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+            // Pasang event listener untuk setiap tombol Salin
+            document.querySelectorAll('.copy-btn').forEach((btn) => {
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    copyLink(this.getAttribute('data-url'), this);
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', renderList);
+    </script>
+</body>
+</html>
